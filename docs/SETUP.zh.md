@@ -27,8 +27,8 @@ https://你的域名/ingest            你的服务器（本仓库）：每 5 �
 用 root 登录服务器，粘贴（把域名、时区、机器人令牌换成你的）：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/qingchu9909/apple-health-mcp/main/deploy/install.sh \
-  | DOMAIN=health.example.com USER_TZ=Asia/Shanghai TELEGRAM_BOT_TOKEN=123456789:AA... bash
+curl -fsSL https://raw.githubusercontent.com/qingchu9909/apple-health-mcp/refs/heads/claude/health-butler/deploy/install.sh \
+  | REF=claude/health-butler DOMAIN=health.example.com USER_TZ=Asia/Shanghai TELEGRAM_BOT_TOKEN=123456789:AA... bash
 ```
 
 脚本会：建一个专用系统用户、装好 Python 3.12 和依赖、生成三个随机令牌、注册两个开机自启的后台服务、配置 HTTPS（443 端口空闲时自动装 Caddy 并申请证书，且不占用 80 端口；已有 Caddy 或 Nginx 时接入现有的。科技lion 脚本那种跑在 Docker 里的 Nginx 也认得：在它的 `/home/web/conf.d` 里加一个独立站点，用 acme.sh 申请证书并自动续期，不动原有站点），然后逐项自检，最后把要填到手机和 Claude 里的配置发到你的 Telegram / 微信。
